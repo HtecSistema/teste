@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Novo Convertido - Evangelismo e Cultos</title>
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:title" content="💚 CADASTRO NOVO CONVERTIDO">
+<meta property="og:description" content="Que alegria ter você aqui! Preencha com carinho, leva menos de 2 minutos.">
+<meta property="og:image" content="https://htecsistema.github.io/CadConvert/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://htecsistema.github.io/CadConvert/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F766E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+if(!location.search.includes('v=')){
+  location.replace(location.pathname + '?v=13');
+}
+</script>
+</head>
+<body>
+<div class="wrap" style="padding-bottom:90px">
+<div id="avisoOffline" style="display:none;background:#FEF3C7;border:2px solid #F59E0B;color:#92400E;padding:12px 14px;border-radius:14px;margin-bottom:12px;font-weight:700;font-size:13px;text-align:center">
+  📶 Sem internet - <span id="qtdPendente">0</span> cadastro(s) salvo(s) no celular. <button type="button" onclick="sincronizarPendentes()" style="background:#0F766E;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:800;margin-left:6px;cursor:pointer">🔄 SINCRONIZAR AGORA</button>
+</div>
+
+  <div class="top">
+    <h1>Pre-Cadastro Novo Convertido</h1>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="pct">0% preenchido</div>
+  </div>
+
+  <div class="abas">
+<button type="button" class="aba-btn ativo" id="btnAba0" onclick="trocarAba(0); setTimeout(()=>document.getElementById('usuario').focus(),150)">✍️ Usuario</button>
+<button type="button" class="aba-btn " id="btnAba1" onclick="trocarAba(1); document.getElementById('btnProx').style.display='block'; setTimeout(()=>document.getElementById('nome').focus(),150)">👤 Dados Pessoais</button>
+<button type="button" class="aba-btn" id="btnAba2" onclick="trocarAba(2); document.getElementById('btnProx').style.display='block'; setTimeout(()=>document.getElementById('endereco').focus(),150)">🏠 Endereço</button>
+<button type="button" class="aba-btn" id="btnAba3" onclick="document.querySelectorAll('.step').forEach(s=>s.classList.remove('ativo'));document.getElementById('step3').classList.add('ativo');document.querySelectorAll('.aba-btn').forEach(b=>b.classList.remove('ativo'));document.getElementById('btnAba3').classList.add('ativo');document.getElementById('btnProx').style.display='none';document.getElementById('btnVoltar').style.display='block';document.getElementById('btnVoltar').onclick=()=>{trocarAba(2); document.getElementById('btnProx').style.display='block'; setTimeout(()=>document.getElementById('endereco').focus(),150)}; setTimeout(()=>document.getElementById('obs').focus(),150)">💚 Visita</button>
+<button type="button" class="aba-btn" id="btnAba4" onclick="document.querySelectorAll('.step').forEach(s=>s.classList.remove('ativo'));document.getElementById('step4').classList.add('ativo');document.querySelectorAll('.aba-btn').forEach(b=>b.classList.remove('ativo'));document.getElementById('btnAba4').classList.add('ativo');document.getElementById('btnProx').style.display='block'">🔒 Pesquisa</button>
+  </div>
+
+  <form id="form" onsubmit="enviar(event)" novalidate>
+
+<div id="nomeEditando" style="display:none;background:#ECFDF5;border:1px solid #0F766E;color:#0F766E;font-weight:800;padding:10px 14px;border-radius:12px;margin:10px 0;text-align:center"></div>
+
+<div class="card step ativo" id="step0">
+  <div style="display:flex;gap:12px">
+        <div style="flex:1;min-width:0">
+      <label style="margin-top:0">1 - Cadastrante *</label>
+      <input id="usuario" placeholder="Digite aqui seu nome" required>
+    </div>
+    <div style="flex:1;min-width:0">
+      <label style="margin-top:0">2 - Contato *</label>
+      <input id="quemLancou" placeholder="(91) 90000-0000" inputmode="tel" maxlength="15" oninput="maskZap(this)" required>
+    </div>
+  </div>
+  <div class="hint">Seu telefone, pra saber quem lançou esse cadastro.</div>
+    <div class="wrap-cruzada">
+    <label>3 - Nome da Cruzada/Culto</label>
+    <input id="cruzadaCulto" placeholder="Digite a cruzada/culto..." autocomplete="off" oninput="this.value=this.value.toUpperCase(); filtrarCruzada(this.value)" style="text-transform:uppercase">
+    <div id="sugestoesCruzada"></div>
+  </div>
+</div>
+
+    <div class="card step " id="step1">
+      <div>
+        <div>
+
+        </div>
+      </div>
+
+      <label style="margin-top:14px;display:block">1 - Nome Completo <span>*</span></label>
+      <input id="nome" placeholder="Ex: MARIA SILVA ARRUDA" required oninput="this.value=this.value.toUpperCase()" style="text-transform:uppercase">
+
+      <div class="grid2">
+        <div>
+<label>2 - WhatsApp</label>
+<input id="zap" placeholder="(91) 90000-0000" inputmode="tel" maxlength="15" oninput="maskZap(this)">
+        </div>
+        <div>
+          <label>3 - Sexo <span>*</span></label>
+          <select id="sexo" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option value="FEMININO">👩 Feminino</option>
+            <option value="MASCULINO">👨 Masculino</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>4 - Faixa Etária <span>*</span></label>
+          <select id="idade" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option value="Criança (0-11 anos)">🧒 Criança (0-11 anos)</option>
+            <option value="Adolescente (12-17 anos)">🧑‍🎓 Adolescente (12-17 anos)</option>
+            <option value="Jovem (18-29 anos)">✨ Jovem (18-29 anos)</option>
+            <option value="Adulto (30-59 anos)">👨‍👩‍👧 Adulto (30-59 anos)</option>
+            <option value="Terceira Idade (60+ anos)">👴 Terceira Idade (60+ anos)</option>
+          </select>
+        </div>
+        <div>
+          <label>5 - Situação Conjugal <span>*</span></label>
+          <select id="conjugal" required>
+            <option value="" selected disabled>Selecione...</option>
+            <option value="CASADO">💍 Casado(a)</option>
+            <option value="SOLTEIRO">💛 Solteiro(a)</option>
+            <option value="OUTROS">💬 Outros</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+<div class="card step" id="step2">
+  <label>1 - Endereço<span>*</span></label>
+  <input id="endereco" placeholder="Rua, número..." required>
+
+  <div class="wrap-bairro">
+    <label>2 - Bairro</label>
+    <input id="bairro" placeholder="Digite o bairro..." autocomplete="off" oninput="this.value=this.value.toUpperCase(); filtrarBairro(this.value)" style="text-transform:uppercase">
+    <div id="sugestoesBairro"></div>
+  </div>
+
+  <div>
+    <label>3 - Complemento</label>
+    <input id="complemento" placeholder="Ex: Casa azul, fundos, apto 201">
+  </div>
+</div>
+
+<div class="card step" id="step3">
+
+<label>1 - Definição</label>
+<div class="opt">
+  <label><input type="radio" name="definicao" id="aceitacao" class="bolinha" value="Aceitação"> Aceitação</label>
+  <label><input type="radio" name="definicao" id="pedidoOracao" class="bolinha" value="Pedido de oração"> Pedido de oração</label>
+</div>
+
+  <label>2 - Aceita Visita? <span>*</span></label>
+  <div class="opt">
+    <label><input type="radio" name="visita" value="SIM" required> Sim!</label>
+    <label><input type="radio" name="visita" value="NÃO"> Não</label>
+  </div>
+
+<label>3 - Status da Visita</label>
+<div class="opt" id="optStatus">
+  <label><input type="radio" name="statusVisita" value="REALIZADA" disabled> Visita Realizada</label>
+  <label><input type="radio" name="statusVisita" value="PENDENTE" checked disabled> Pendente</label>
+  <label><input type="radio" name="statusVisita" value="NAO LOCALIZADO" disabled> Não Localizado</label>
+</div>
+
+<div id="camposResponsavel" style="display:none;gap:12px">
+  <div style="flex:1;min-width:0">
+    <label>4 - Responsável da Visita</label>
+    <input id="respVisita" placeholder="Nome de quem visitou">
+  </div>
+  <div style="flex:1;min-width:0">
+    <label>5 - Zap do Responsável</label>
+    <input id="zapRespVisita" placeholder="(91) 90000-0000" inputmode="tel" maxlength="15" oninput="maskZap(this)">
+  </div>
+</div>
+
+<label>6 - Observações / Pedido de oração <span>*</span></label>
+
+<textarea id="obs" placeholder="Acrescentar observação ou pedido de oração" required></textarea>
+</div>
+
+<div class="card step" id="step4">
+<div class="pesquisa-linha">
+<div style="display:flex;gap:16px;margin:8px 0;font-weight:700;align-items:center">
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="chk-guia" id="chkDados" checked onchange="marcarGuia('Dados')"> Lançado</label>
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="chk-guia" id="chkVisita" onchange="marcarGuia('Visita')"> Visita</label>
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="chk-guia" id="chkExcluido" onchange="marcarGuia('Excluido')"> Excluido</label>
+</div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px">
+<button type="button" class="btn-atualizar" style="font-size:10px;padding:9px 2px;white-space:nowrap" onclick="carregarPesquisa()">↻ Atualizar</button>
+    <button type="button" onclick="abrirBairros()" style="border:none;background:#0F766E;color:#fff;border-radius:8px;padding:9px 2px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap">🏠 Bairros</button>
+    <button type="button" class="btn-atualizar" style="font-size:10px;padding:9px 2px;white-space:nowrap;background:#1E1B4B" onclick="gerarRelatorio()">🖨️ Relatório</button>
+    <button type="button" class="btn-atualizar" id="btnExcluir" style="font-size:10px;padding:9px 2px;white-space:nowrap;background:#DC2626;display:none" onclick="excluirSelecionados()">🗑️ Excluir</button>
+    <button type="button" class="btn-atualizar" style="font-size:10px;padding:9px 2px;white-space:nowrap;background:#6B7280" onclick="limparPesquisa()">🧹 Limpar</button>
+    <button type="button" onclick="enviarZap()" style="border:none;background:#25D366;color:#fff;border-radius:8px;padding:9px 2px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap">📲 Enviar Zap</button>
+  </div>
+</div>
+
+  <div class="pesquisa-wrap">
+    <span>🔍</span>
+    <input id="pesquisaConvertido" placeholder="1 - Pesquisar... nome, bairro, zap, visita..." oninput="filtrarTabela(this.value)">
+  </div>
+
+<div class="tabela-scroll">
+  <table class="listview">
+    <thead><tr>
+      <th class="col-check"><input type="checkbox" id="chkTodos" onclick="marcarTodos(this)"></th>
+      <th class="col-num">Nº</th>
+      <th class="fix-esq">NOME</th>
+      <th class="col-zap">ZAP</th>
+      <th>SEXO</th>
+      <th>FAIXA</th>
+      <th>CONJUGAL</th>
+      <th>BAIRRO</th>
+      <th>ENDEREÇO</th>
+      <th class="fix-dir">VISITA</th>
+    </tr></thead>
+    <tbody id="tabelaPesquisa">
+      <tr><td colspan="10" style="text-align:center;padding:20px">Carregando...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="totalPesquisa" class="total-pesquisa">Carregando...</div>
+  <p class="hint">👈 Arrasta a tabela pro lado pra ver todas as colunas. Nome trava na esquerda, Visita trava na direita.</p>
+</div>
+
+</form>
+  <div class="barra-fixa">
+    <div class="nav-abas">
+      <button type="button" class="btn-voltar" id="btnVoltar" onclick="trocarAba(1)" style="display:none">← Voltar</button>
+      <button type="button" class="btn-prox" id="btnProx" onclick="if(document.getElementById('step1').classList.contains('ativo')){trocarAba(2); setTimeout(()=>document.getElementById('endereco').focus(),150)}else if(document.getElementById('step2').classList.contains('ativo')){document.querySelectorAll('.step').forEach(s=>s.classList.remove('ativo'));document.getElementById('step3').classList.add('ativo');document.querySelectorAll('.aba-btn').forEach(b=>b.classList.remove('ativo'));document.getElementById('btnAba3').classList.add('ativo');document.getElementById('btnProx').style.display='none';document.getElementById('btnVoltar').style.display='block';document.getElementById('btnVoltar').onclick=()=>{trocarAba(2); document.getElementById('btnProx').style.display='block'; setTimeout(()=>document.getElementById('endereco').focus(),150)}; setTimeout(()=>document.getElementById('obs').focus(),150)}else{trocarAba(1); document.getElementById('btnProx').style.display='block'; setTimeout(()=>document.getElementById('nome').focus(),150)}">Continuar →</button>
+    </div>
+    <div id="ok" class="ok">🙏 Cadastro salvo com sucesso</div>
+    <p style="text-align:center;font-size:11.5px;color:#8AA39D;margin:8px 0">Dados salvos na base de Evangelismo. Procure o Administrador 💚</p>
+    <div class="linha-botoes">
+        <button type="submit" form="form" class="btn" style="margin:0;flex:1">✅ SALVAR</button>
+        <button type="button" class="btn-limpar" style="flex:1;margin:0" onclick="limparFormulario()">🧹 LIMPAR</button>
+    </div>
+  </div>
+</div>
+
+<div id="popupMsg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:12px;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.30)">
+    <div style="font-size:16px;font-weight:800;color:#0F766E;margin-bottom:12px">⚠️ Campo Obrigatório</div>
+    <div id="popupTexto" style="font-size:14px;color:#333;line-height:1.6;white-space:pre-line;text-align:center"></div>
+<button type="button" onclick="document.getElementById('popupMsg').style.display='none'; setTimeout(()=>document.getElementById('obs').focus(),100)" style="margin-top:20px;background:#0F766E;color:#fff;border:none;padding:13px 22px;border-radius:8px;font-weight:800;font-size:15px;cursor:pointer;width:100%">OK</button>
+  </div>
+</div>
+
+<div id="popupConfirmar" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:12px;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.30)">
+    <div style="font-size:16px;font-weight:800;color:#DC2626;margin-bottom:12px">🗑️ Excluir</div>
+    <div id="popupConfirmarTexto" style="font-size:14px;color:#333;line-height:1.6"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button type="button" onclick="fecharConfirmar(false)" style="flex:1;background:#E5E7EB;color:#111;border:none;padding:13px;border-radius:8px;font-weight:800;cursor:pointer">Cancelar</button>
+      <button type="button" onclick="fecharConfirmar(true)" style="flex:1;background:#DC2626;color:#fff;border:none;padding:13px;border-radius:8px;font-weight:800;cursor:pointer">Sim, excluir</button>
+    </div>
+  </div>
+</div>
+
+<div id="popupBairros" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10001;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:12px;padding:20px;max-width:360px;width:100%;max-height:80vh;display:flex;flex-direction:column">
+    <div style="font-size:12px;font-weight:800;color:#DC2626;margin-bottom:12px">🏠 Clique no Bairro da sua congregação</div>
+    <div id="listaBairrosPopup" style="overflow-y:auto"></div>
+    <button type="button" onclick="document.getElementById('popupBairros').style.display='none'" style="margin-top:16px;background:#E5E7EB;color:#111;border:none;padding:13px;border-radius:8px;font-weight:800;cursor:pointer">Fechar</button>
+  </div>
+</div>
+
+<div id="popupSenhaAdm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10002;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:12px;padding:24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.30)">
+    <div style="font-size:16px;font-weight:800;color:#DC2626;margin-bottom:12px">🔒 Senha do Administrador</div>
+    <input type="password" id="senhaAdm" placeholder="Digite a senha do adm" autocomplete="off" style="text-align:center">
+    <div id="erroSenhaAdm" style="display:none;color:#DC2626;font-weight:700;font-size:13px;margin-top:10px">Senha incorreta</div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button type="button" onclick="fecharSenhaAdm(false)" style="flex:1;background:#E5E7EB;color:#111;border:none;padding:13px;border-radius:8px;font-weight:800;cursor:pointer">Cancelar</button>
+      <button type="button" id="btnConfirmarSenhaAdm" onclick="confirmarSenhaAdm()" style="flex:1;background:#DC2626;color:#fff;border:none;padding:13px;border-radius:8px;font-weight:800;cursor:pointer">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script  src="script.js?v=13"></script>
+</body>
+</html>
