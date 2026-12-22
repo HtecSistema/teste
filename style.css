@@ -304,3 +304,16 @@ body{padding:0 !important}
 }
 .barra-fixa .nav-abas{margin-top:0;width:100%}
 .barra-fixa .linha-botoes{display:flex;gap:10px;width:100%}
+
+/* ===== ABAS - MOSTRAR DADOS PESSOAIS COMPLETO ===== */
+.abas{
+  grid-template-columns:.9fr 1.5fr .8fr 1fr !important;
+}
+.aba-btn{
+  font-size:11px !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  line-height:1.15 !important;
+  padding:8px 2px !important;
+}
